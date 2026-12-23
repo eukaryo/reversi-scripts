@@ -36,7 +36,8 @@ def dfs(player: int, opponent: int) -> tuple[int, int]:
             return (score, score)
         else:
             (np, no) = reversi_misc.board_unique(opponent, player)
-            return dfs(np, no)
+            (a, b) = dfs(np, no)
+            return (-b, -a)
 
     score_min, score_max = -64, -64
     for square in [x for x in range(64) if ((1 << x) & bb_moves) > 0]:
